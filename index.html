@@ -46,7 +46,6 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
-        /* मोबाइल पर एक बार में एक ही बड़ा प्रोडक्ट/इमेज दिखेगा */
         .product-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
         @media (min-width: 768px) {
             .product-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -54,7 +53,6 @@
 
         .product-card { border: 1px solid #ddd; padding: 15px; border-radius: 8px; background: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
         
-        /* मोबाइल पर इमेज की ऊंचाई और चौड़ाई बड़ी कर दी गई है */
         .product-card img { width: 100%; height: 280px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; background: #f9f9f9; }
         @media (min-width: 768px) {
             .product-card img { height: 180px; }
@@ -67,9 +65,14 @@
         .selling-price { color: #8e44ad; font-weight: bold; font-size: 16px; }
         .mrp-price { color: #999; text-decoration: line-through; font-size: 13px; font-weight: normal; }
 
-        .qty-box { display: flex; align-items: center; justify-content: center; gap: 8px; }
-        input[type="number"].qty { width: 65px; padding: 6px; text-align: center; font-weight: bold; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        .qty-box { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        input[type="number"].qty { width: 60px; padding: 6px; text-align: center; font-weight: bold; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; }
         .unit-text { font-size: 13px; color: #666; font-weight: bold; }
+
+        /* साइज और कलर इनपुट बॉक्स स्टाइल */
+        .size-input-wrapper { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; margin-top: 5px; }
+        .size-input-wrapper label { font-size: 11px; font-weight: bold; color: #8e44ad; }
+        input[type="text"].product-size-box { width: 90%; max-width: 200px; padding: 8px; text-align: center; font-size: 13px; border: 1px solid #8e44ad; border-radius: 4px; outline: none; background: #fdfefe; }
 
         .custom-item-box { background: #f4ecf7; border: 1px solid #d7bde2; padding: 12px; border-radius: 8px; margin-bottom: 20px; }
         .custom-item-box h4 { margin-top: 0; color: #6c3483; font-size: 15px; margin-bottom: 10px; }
@@ -110,7 +113,7 @@
     <div class="menu-icon-container">
         <button class="three-dots-btn" onclick="toggleDropdown()">⋮</button>
         <div id="dropdownMenu" class="dropdown-menu">
-            <button onclick="checkAdminPassword()">🛠️ एडमिन पैनल (कपड़े जोड़ें)</button>
+            <button onclick="checkAdminPassword()">🛠️ एडमिन पैनल (कपड़े जोड़ें)</button>
             <button onclick="toggleSection('aboutBox')">ℹ️ हमारे बारे में</button>
             <button onclick="toggleSection('contactBox')">📞 संपर्क करें</button>
             <button onclick="toggleSection('termsBox')">📜 नियम व शर्तें</button>
@@ -125,10 +128,10 @@
 
     <div style="width: 110px; height: 110px; background: linear-gradient(135deg, #8e44ad, #512e5f); border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 6px 15px rgba(0,0,0,0.3); border: 3px solid #f1c40f; margin: 0 auto 15px auto;">
         <span style="color: #ffffff; font-size: 36px; font-weight: bold; line-height: 1;">CL</span>
-        <span style="color: #f1c40f; font-size: 10px; font-weight: bold; margin-top: 4px;">कपड़ा हब</span>
+        <span style="color: #f1c40f; font-size: 10px; font-weight: bold; margin-top: 4px;">कपड़ा हब</span>
     </div>
 
-    <h1>ग्रामकार्ट डिजिटल कपड़ा एवं होम टेक्सटाइल हब</h1>
+    <h1>ग्रामकार्ट डिजिटल कपड़ा एवं होम टेक्सटाइल हब</h1>
     <p>महिला, पुरुष, बच्चे, बुजुर्गों के वस्त्र और घरेलू टेक्सटाइल</p>
 
     <a href="https://wa.me/919546125299?text=⭐%20ग्रामकार्ट%20क्लाॅथ%20हब%20फीडबैक:%0Aहमारी%20सेवाएं%20कैसी%20लगीं?" target="_blank" class="top-feedback-banner">
@@ -151,15 +154,15 @@
         <button class="action-btn pwa-btn" onclick="toggleSection('installBox')">📲 होम स्क्रीन पर ऐप जोड़ें</button>
     </div>
 
-    <div id="aboutBox" class="info-box"><h3>ℹ️ हमारे बारे में:</h3><p>ग्रामकार्ट डिजिटल कपड़ा हब आपके गाँव तक बेहतरीन क्वालिटी के कपड़े और घरेलू टेक्सटाइल किफायती दामों पर उपलब्ध कराता है।</p></div>
+    <div id="aboutBox" class="info-box"><h3>ℹ️ हमारे बारे में:</h3><p>ग्रामकार्ट डिजिटल कपड़ा हब आपके गाँव तक बेहतरीन क्वालिटी के कपड़े और घरेलू टेक्सटाइल किफायती दामों पर उपलब्ध कराता है।</p></div>
     <div id="contactBox" class="info-box"><h3>📞 संपर्क करें:</h3><p>संस्थापक: रुपेश कुमार साह | व्हाट्सएप: 9546125299</p></div>
-    <div id="termsBox" class="info-box"><h3>📜 नियम व शर्तें:</h3><p>साइज़ या पसंद ना आने पर एक्सचेंज की सुविधा उपलब्ध है।</p></div>
+    <div id="termsBox" class="info-box"><h3>📜 नियम व शर्तें:</h3><p>साइज़ या पसंद ना आने पर एक्सचेंज की सुविधा उपलब्ध है।</p></div>
     <div id="noticeBox" class="info-box"><ul id="dynamicNoticeList"><li>स्टोर खुलने का समय: सुबह 7:00 से रात्रि 9:00 बजे तक।</li></ul></div>
     <div id="servicesBox" class="info-box" style="background: #eaf2f8; border-color: #aed6f1;"><ul id="dynamicLinksList"><li>1. 🛒 <a href="#">अन्य ग्रामीण डिजिटल सेवाएं</a></li></ul></div>
     <div id="installBox" class="info-box"><h3>📲 ऐप कैसे जोड़ें?</h3><ul><li>Add to Home Screen चुनें।</li></ul></div>
 
     <div class="search-container">
-        <input type="text" id="searchBox" class="search-box" placeholder="🔍 यहाँ कपड़े का नाम खोजें..." onkeyup="searchProducts()">
+        <input type="text" id="searchBox" class="search-box" placeholder="🔍 यहाँ कपड़े का नाम खोजें..." onkeyup="searchProducts()">
     </div>
 
     <!-- 8 टैब मेनू -->
@@ -170,7 +173,7 @@
         <button class="tab-btn" onclick="openTab(event, 'tab4')">👔 4. पुरुष (फॉर्मल)</button>
         <button class="tab-btn" onclick="openTab(event, 'tab5')">👶 5. बच्चे (0-5 वर्ष)</button>
         <button class="tab-btn" onclick="openTab(event, 'tab6')">🧒 6. बच्चे (6-14 वर्ष)</button>
-        <button class="tab-btn" onclick="openTab(event, 'tab7')">👴 7. बुजुर्गों के कपड़े</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab7')">👴 7. बुजुर्गों के कपड़े</button>
         <button class="tab-btn" onclick="openTab(event, 'tab8')">🛏️ 8. होम टेक्सटाइल</button>
     </div>
 
@@ -180,17 +183,17 @@
     <div id="tab4" class="tab-content"><h2>पुरुष - फॉर्मल / पार्टी वियर (Functional / Party)</h2><div class="product-grid" id="grid4"></div></div>
     <div id="tab5" class="tab-content"><h2>बच्चे - 0 से 5 वर्ष</h2><div class="product-grid" id="grid5"></div></div>
     <div id="tab6" class="tab-content"><h2>बच्चे - 6 से 14 वर्ष</h2><div class="product-grid" id="grid6"></div></div>
-    <div id="tab7" class="tab-content"><h2>बुजुर्गों के कपड़े</h2><div class="product-grid" id="grid7"></div></div>
+    <div id="tab7" class="tab-content"><h2>बुजुर्गों के कपड़े</h2><div class="product-grid" id="grid7"></div></div>
     <div id="tab8" class="tab-content"><h2>होम टेक्सटाइल (बेडशीट, तकिया, पर्दा)</h2><div class="product-grid" id="grid8"></div></div>
 
     <div class="custom-item-box">
-        <h4>⚡ अन्य कोई कपड़ा खुद जोड़ें:</h4>
+        <h4>⚡ अन्य कोई कपड़ा खुद जोड़ें:</h4>
         <div class="custom-row">
-            <input type="text" id="customName1" placeholder="कपड़े का नाम व साइज़" oninput="calcTotal()">
+            <input type="text" id="customName1" placeholder="कपड़े का नाम व साइज़" oninput="calcTotal()">
             <input type="number" id="customPrice1" placeholder="मूल्य (₹)" min="0" oninput="calcTotal()">
         </div>
         <div class="custom-row">
-            <input type="text" id="customName2" placeholder="कपड़े का नाम व साइज़" oninput="calcTotal()">
+            <input type="text" id="customName2" placeholder="कपड़े का नाम व साइज़" oninput="calcTotal()">
             <input type="number" id="customPrice2" placeholder="मूल्य (₹)" min="0" oninput="calcTotal()">
         </div>
     </div>
@@ -218,7 +221,7 @@
     </div>
     <label>लैंडमार्क:</label><input type="text" id="custLandmark" class="input-field" placeholder="मंदिर या स्कूल के पास" oninput="saveUserData()">
     
-    <label>अन्य कोई विशेष विवरण (साइज़ या रंग):</label>
+    <label>अन्य कोई विशेष विवरण (साइज़ या रंग):</label>
     <textarea id="extraItems" class="input-field" rows="3" placeholder="यहाँ लिखकर बताएं..."></textarea>
 
     <div class="feedback-section-box">
@@ -247,7 +250,7 @@
 <!-- एडमिन पैनल मॉडल -->
 <div id="rateEditorModal" class="modal">
     <div class="modal-content" style="max-height: 85vh; overflow-y: auto;">
-        <h3>🛠️ एडमिन पैनल (कपड़े, MRP, फोटो और नियम बदलें)</h3>
+        <h3>🛠️ एडमिन पैनल (कपड़े, MRP, फोटो और नियम बदलें)</h3>
         
         <h4 style="color: #d35400; margin: 10px 0 5px 0;">📢 निर्देश बदलें:</h4>
         <textarea id="editNoticeText" rows="2" style="width:100%; padding:8px;"></textarea>
@@ -284,11 +287,11 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0YlD_9W78FeNIiCu-eVA2CX3nu6MxuC9yvpwjiX2FBh3VkULOXEqQ2-V_QzsYfgRZmw/exec";
 
     let dWomenNormal = JSON.parse(localStorage.getItem('gc_cloth_wn')) || [{name: "कॉटन डेली कुर्ती", mrp: 499, price: 349, unit: "पीस", img: ""}];
-    let dWomenFormal = JSON.parse(localStorage.getItem('gc_cloth_wf')) || [{name: "डिजाइनर पार्टी वियर साड़ी", mrp: 1999, price: 1499, unit: "पीस", img: ""}];
+    let dWomenFormal = JSON.parse(localStorage.getItem('gc_cloth_wf')) || [{name: "डिजाइनर पार्टी वियर साड़ी", mrp: 1999, price: 1499, unit: "पीस", img: ""}];
     let dMenNormal = JSON.parse(localStorage.getItem('gc_cloth_mn')) || [{name: "डेली कॉटन शर्ट", mrp: 699, price: 499, unit: "पीस", img: ""}];
     let dMenFormal = JSON.parse(localStorage.getItem('gc_cloth_mf')) || [{name: "फॉर्मल शेरवानी / सूट सेट", mrp: 3500, price: 2799, unit: "सेट", img: ""}];
     let dKids0to5 = JSON.parse(localStorage.getItem('gc_cloth_k1')) || [{name: "छोटे बच्चे का कॉटन सूट (0-5 वर्ष)", mrp: 399, price: 299, unit: "सेट", img: ""}];
-    let dKids6to14 = JSON.parse(localStorage.getItem('gc_cloth_k2')) || [{name: "बच्चों की स्टाइलिश ड्रेस (6-14 वर्ष)", mrp: 799, price: 599, unit: "जोड़ी", img: ""}];
+    let dKids6to14 = JSON.parse(localStorage.getItem('gc_cloth_k2')) || [{name: "बच्चों की स्टाइलिश ड्रेस (6-14 वर्ष)", mrp: 799, price: 599, unit: "जोड़ी", img: ""}];
     let dElders = JSON.parse(localStorage.getItem('gc_cloth_el')) || [{name: "बुजुर्गों के लिए मुलायम कॉटन धोती/कुर्ता", mrp: 600, price: 450, unit: "सेट", img: ""}];
     let dHomeTextile = JSON.parse(localStorage.getItem('gc_cloth_ht')) || [{name: "डबल बेड कॉटन बेडशीट (2 तकिया कवर सहित)", mrp: 999, price: 699, unit: "सेट", img: ""}];
 
@@ -371,7 +374,7 @@
             {title: "4. पुरुष (फॉर्मल)", list: dMenFormal, key: 'gc_cloth_mf'}, 
             {title: "5. बच्चे (0-5 वर्ष)", list: dKids0to5, key: 'gc_cloth_k1'},
             {title: "6. बच्चे (6-14 वर्ष)", list: dKids6to14, key: 'gc_cloth_k2'},
-            {title: "7. बुजुर्गों के कपड़े", list: dElders, key: 'gc_cloth_el'},
+            {title: "7. बुजुर्गों के कपड़े", list: dElders, key: 'gc_cloth_el'},
             {title: "8. होम टेक्सटाइल", list: dHomeTextile, key: 'gc_cloth_ht'}
         ];
 
@@ -476,6 +479,10 @@
                     <div class="qty-box">
                         <input type="number" id="${pre}_${i}" class="qty" value="0" min="0" step="any" oninput="calcTotal()" data-price="${it.price}" data-name="${it.name}" data-unit="${it.unit}">
                         <span class="unit-text">${it.unit}</span>
+                        <div class="size-input-wrapper">
+                            <label>साइज़ और कलर इस बॉक्स में लिखें</label>
+                            <input type="text" id="${pre}_size_${i}" class="product-size-box" placeholder="उदा: XL, लाल" oninput="calcTotal()">
+                        </div>
                     </div>
                 </div>
             </div>`;
@@ -501,13 +508,19 @@
     function calcTotal() {
         let total = 0, bill = "", has = false;
         
-        document.querySelectorAll('.qty').forEach(inp => {
+        document.querySelectorAll('.qty').forEach((inp) => {
             let q = parseFloat(inp.value) || 0;
             if(q > 0) {
                 has = true; 
                 let c = Math.round((q * parseFloat(inp.getAttribute('data-price'))) * 100) / 100;
                 total += c; 
-                bill += `<li><span>${inp.getAttribute('data-name')} (${q} ${inp.getAttribute('data-unit')})</span> <strong>₹${c}</strong></li>`;
+
+                let prefixId = inp.id.split('_')[0];
+                let itemIndex = inp.id.split('_')[1];
+                let sizeBox = document.getElementById(`${prefixId}_size_${itemIndex}`);
+                let sizeText = sizeBox && sizeBox.value.trim() !== "" ? ` [साइज़/कलर: ${sizeBox.value.trim()}]` : "";
+
+                bill += `<li><span>${inp.getAttribute('data-name')}${sizeText} (${q} ${inp.getAttribute('data-unit')})</span> <strong>₹${c}</strong></li>`;
             }
         });
 
@@ -536,14 +549,20 @@
             vil = document.getElementById('custVillage').value.trim();
         if(!name || !vil || !phone) { alert("कृपया नाम, मोबाइल और गांव भरें!"); return; }
         
-        let msg = `नमस्ते ग्रामकार्ट क्लाॅथ हब, नया कपड़ा आर्डर:%0A`, total = 0;
+        let msg = `नमस्ते ग्रामकार्ट क्लाॅथ हब, नया कपड़ा आर्डर:%0A`, total = 0;
         
-        document.querySelectorAll('.qty').forEach(inp => {
+        document.querySelectorAll('.qty').forEach((inp) => {
             let q = parseFloat(inp.value) || 0;
             if(q > 0) {
                 let c = q * parseFloat(inp.getAttribute('data-price')); 
                 total += c;
-                msg += `- ${inp.getAttribute('data-name')}: ${q} ${inp.getAttribute('data-unit')} (₹${c})%0A`;
+
+                let prefixId = inp.id.split('_')[0];
+                let itemIndex = inp.id.split('_')[1];
+                let sizeBox = document.getElementById(`${prefixId}_size_${itemIndex}`);
+                let sizeText = sizeBox && sizeBox.value.trim() !== "" ? ` [साइज़/कलर: ${sizeBox.value.trim()}]` : "";
+
+                msg += `- ${inp.getAttribute('data-name')}${sizeText}: ${q} ${inp.getAttribute('data-unit')} (₹${c})%0A`;
             }
         });
 
@@ -558,7 +577,7 @@
         
         let extra = document.getElementById('extraItems').value.trim();
         if(extra !== "") {
-            msg += `%0A*साइज़/विशेष विवरण:* %0A${extra}%0A`;
+            msg += `%0A*साइज़/विशेष विवरण:* %0A${extra}%0A`;
         }
 
         let fbText = document.getElementById('feedbackText').value.trim();
