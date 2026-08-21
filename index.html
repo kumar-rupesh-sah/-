@@ -64,12 +64,12 @@
         .price-box { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
         .selling-price { color: #8e44ad; font-weight: bold; font-size: 16px; }
         .mrp-price { color: #999; text-decoration: line-through; font-size: 13px; font-weight: normal; }
+        .discount-badge { background: #27ae60; color: white; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
 
         .qty-box { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
         input[type="number"].qty { width: 60px; padding: 6px; text-align: center; font-weight: bold; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; }
         .unit-text { font-size: 13px; color: #666; font-weight: bold; }
 
-        /* साइज और कलर इनपुट बॉक्स स्टाइल */
         .size-input-wrapper { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; margin-top: 5px; }
         .size-input-wrapper label { font-size: 11px; font-weight: bold; color: #8e44ad; }
         input[type="text"].product-size-box { width: 90%; max-width: 200px; padding: 8px; text-align: center; font-size: 13px; border: 1px solid #8e44ad; border-radius: 4px; outline: none; background: #fdfefe; }
@@ -467,7 +467,13 @@
     function renderGrid(cid, list, pre) {
         let h = "";
         list.forEach((it, i) => {
-            let mrpHtml = it.mrp && it.mrp > it.price ? `<span class="mrp-price">₹${it.mrp}</span>` : '';
+            // MRP काटकर दिखाना और हरे रंग में डिस्काउंट प्रतिशत बैज जोड़ना
+            let mrpHtml = '';
+            if (it.mrp && it.mrp > it.price) {
+                let discountPercent = Math.round(((it.mrp - it.price) / it.mrp) * 100);
+                mrpHtml = `<span class="mrp-price">₹${it.mrp}</span> <span class="discount-badge">${discountPercent}% OFF</span>`;
+            }
+
             h += `<div class="product-card">
                 <img src="${it.img}" onerror="this.src='https://via.placeholder.com/300?text=Cloth'">
                 <div class="product-info">
