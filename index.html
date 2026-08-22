@@ -61,10 +61,12 @@
         .product-info { width: 100%; }
         .product-info h3 { margin: 0 0 8px; font-size: 16px; color: #333; }
         
-        .price-box { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .price-box { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 10px; }
         .selling-price { color: #8e44ad; font-weight: bold; font-size: 16px; }
-        .mrp-price { color: #999; text-decoration: line-through; font-size: 13px; font-weight: normal; }
-        .discount-badge { background: #27ae60; color: white; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        
+        /* Forceful CSS for MRP and Discount */
+        .mrp-price { color: #999 !important; text-decoration: line-through !important; font-size: 13px !important; font-weight: normal !important; }
+        .discount-badge { background-color: #e74c3c !important; color: white !important; font-size: 10px !important; padding: 2px 6px !important; border-radius: 4px !important; font-weight: bold !important; }
 
         .qty-box { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
         input[type="number"].qty { width: 60px; padding: 6px; text-align: center; font-weight: bold; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; }
@@ -286,14 +288,14 @@
 <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0YlD_9W78FeNIiCu-eVA2CX3nu6MxuC9yvpwjiX2FBh3VkULOXEqQ2-V_QzsYfgRZmw/exec";
 
-    let dWomenNormal = JSON.parse(localStorage.getItem('gc_cloth_wn')) || [{name: "कॉटन डेली कुर्ती", mrp: 499, price: 349, unit: "पीस", img: ""}];
-    let dWomenFormal = JSON.parse(localStorage.getItem('gc_cloth_wf')) || [{name: "डिजाइनर पार्टी वियर साड़ी", mrp: 1999, price: 1499, unit: "पीस", img: ""}];
-    let dMenNormal = JSON.parse(localStorage.getItem('gc_cloth_mn')) || [{name: "डेली कॉटन शर्ट", mrp: 699, price: 499, unit: "पीस", img: ""}];
-    let dMenFormal = JSON.parse(localStorage.getItem('gc_cloth_mf')) || [{name: "फॉर्मल शेरवानी / सूट सेट", mrp: 3500, price: 2799, unit: "सेट", img: ""}];
-    let dKids0to5 = JSON.parse(localStorage.getItem('gc_cloth_k1')) || [{name: "छोटे बच्चे का कॉटन सूट (0-5 वर्ष)", mrp: 399, price: 299, unit: "सेट", img: ""}];
-    let dKids6to14 = JSON.parse(localStorage.getItem('gc_cloth_k2')) || [{name: "बच्चों की स्टाइलिश ड्रेस (6-14 वर्ष)", mrp: 799, price: 599, unit: "जोड़ी", img: ""}];
-    let dElders = JSON.parse(localStorage.getItem('gc_cloth_el')) || [{name: "बुजुर्गों के लिए मुलायम कॉटन धोती/कुर्ता", mrp: 600, price: 450, unit: "सेट", img: ""}];
-    let dHomeTextile = JSON.parse(localStorage.getItem('gc_cloth_ht')) || [{name: "डबल बेड कॉटन बेडशीट (2 तकिया कवर सहित)", mrp: 999, price: 699, unit: "सेट", img: ""}];
+    let dWomenNormal = JSON.parse(localStorage.getItem('gc_cloth_wn')) || [{name: "कॉटन डेली कुर्ती", mrp: 499, price: 349, unit: "पीस", img: "", yt: ""}];
+    let dWomenFormal = JSON.parse(localStorage.getItem('gc_cloth_wf')) || [{name: "डिजाइनर पार्टी वियर साड़ी", mrp: 1999, price: 1499, unit: "पीस", img: "", yt: ""}];
+    let dMenNormal = JSON.parse(localStorage.getItem('gc_cloth_mn')) || [{name: "डेली कॉटन शर्ट", mrp: 699, price: 499, unit: "पीस", img: "", yt: ""}];
+    let dMenFormal = JSON.parse(localStorage.getItem('gc_cloth_mf')) || [{name: "फॉर्मल शेरवानी / सूट सेट", mrp: 3500, price: 2799, unit: "सेट", img: "", yt: ""}];
+    let dKids0to5 = JSON.parse(localStorage.getItem('gc_cloth_k1')) || [{name: "छोटे बच्चे का कॉटन सूट (0-5 वर्ष)", mrp: 399, price: 299, unit: "सेट", img: "", yt: ""}];
+    let dKids6to14 = JSON.parse(localStorage.getItem('gc_cloth_k2')) || [{name: "बच्चों की स्टाइलिश ड्रेस (6-14 वर्ष)", mrp: 799, price: 599, unit: "जोड़ी", img: "", yt: ""}];
+    let dElders = JSON.parse(localStorage.getItem('gc_cloth_el')) || [{name: "बुजुर्गों के लिए मुलायम कॉटन धोती/कुर्ता", mrp: 600, price: 450, unit: "सेट", img: "", yt: ""}];
+    let dHomeTextile = JSON.parse(localStorage.getItem('gc_cloth_ht')) || [{name: "डबल बेड कॉटन बेडशीट (2 तकिया कवर सहित)", mrp: 999, price: 699, unit: "सेट", img: "", yt: ""}];
 
     let selectedFeedbackRating = "";
 
@@ -380,14 +382,15 @@
 
         cats.forEach((cat, ci) => {
             html += `<div style="background:#f9f9f9; padding:10px; margin-top:10px; border-radius:6px; border:1px solid #ddd;">`;
-            html += `<h4 style="color:#8e44ad; margin:0 0 5px;">${cat.title} <span style="font-size:11px; color:#666;">(नाम | MRP | सेल | यूनिट | इमेज लिंक)</span></h4>`;
+            html += `<h4 style="color:#8e44ad; margin:0 0 5px;">${cat.title} <span style="font-size:11px; color:#666;">(नाम | MRP | सेल | यूनिट | इमेज | वीडियो लिंक)</span></h4>`;
             cat.list.forEach((it, ii) => {
                 html += `<div style="display:flex; gap:4px; margin-bottom:5px; flex-wrap:wrap;">
-                    <input type="text" value="${it.name}" id="en_${ci}_${ii}" style="flex:2; min-width:100px; padding:4px;" placeholder="नाम">
-                    <input type="number" value="${it.mrp || ''}" id="emrp_${ci}_${ii}" style="flex:1; min-width:50px; padding:4px;" placeholder="MRP">
-                    <input type="number" value="${it.price}" id="ep_${ci}_${ii}" style="flex:1; min-width:50px; padding:4px;" placeholder="सेल प्राइस">
-                    <input type="text" value="${it.unit}" id="eu_${ci}_${ii}" style="flex:1; min-width:40px; padding:4px;" placeholder="यूनिट">
-                    <input type="text" value="${it.img||''}" id="ei_${ci}_${ii}" placeholder="Image URL" style="flex:2; min-width:100px; padding:4px;">
+                    <input type="text" value="${it.name}" id="en_${ci}_${ii}" style="flex:2; min-width:90px; padding:4px;" placeholder="नाम">
+                    <input type="number" value="${it.mrp || ''}" id="emrp_${ci}_${ii}" style="flex:1; min-width:45px; padding:4px;" placeholder="MRP">
+                    <input type="number" value="${it.price}" id="ep_${ci}_${ii}" style="flex:1; min-width:45px; padding:4px;" placeholder="सेल">
+                    <input type="text" value="${it.unit}" id="eu_${ci}_${ii}" style="flex:1; min-width:35px; padding:4px;" placeholder="यूनिट">
+                    <input type="text" value="${it.img||''}" id="ei_${ci}_${ii}" placeholder="Image URL" style="flex:2; min-width:80px; padding:4px;">
+                    <input type="text" value="${it.yt||''}" id="eyt_${ci}_${ii}" placeholder="Video URL" style="flex:2; min-width:80px; padding:4px;">
                 </div>`;
             });
             html += `</div>`;
@@ -427,6 +430,7 @@
                 it.price = parseFloat(document.getElementById(`ep_${ci}_${ii}`).value) || 0;
                 it.unit = document.getElementById(`eu_${ci}_${ii}`).value;
                 it.img = document.getElementById(`ei_${ci}_${ii}`).value;
+                it.yt = document.getElementById(`eyt_${ci}_${ii}`).value;
             });
             localStorage.setItem(cat.key, JSON.stringify(cat.list));
         });
@@ -467,11 +471,22 @@
     function renderGrid(cid, list, pre) {
         let h = "";
         list.forEach((it, i) => {
-            // MRP काटकर दिखाना और हरे रंग में डिस्काउंट प्रतिशत बैज जोड़ना
             let mrpHtml = '';
             if (it.mrp && it.mrp > it.price) {
-                let discountPercent = Math.round(((it.mrp - it.price) / it.mrp) * 100);
-                mrpHtml = `<span class="mrp-price">₹${it.mrp}</span> <span class="discount-badge">${discountPercent}% OFF</span>`;
+                let discountAmount = it.mrp - it.price;
+                mrpHtml = `<div style="margin-bottom:4px;">
+                            <span class="mrp-price">₹${it.mrp}</span>
+                            <span class="discount-badge">₹${discountAmount} की छूट</span>
+                           </div>`;
+            }
+
+            let socialBtn = '';
+            if (it.yt && it.yt.trim() !== '') {
+                socialBtn = `<div style="margin-top: 6px;">
+                                <a href="${it.yt}" target="_blank" style="background: #ff0000; color: white; padding: 4px 10px; font-size: 11px; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-block;">
+                                    ▶ वीडियो / रील्स देखें
+                                </a>
+                             </div>`;
             }
 
             h += `<div class="product-card">
@@ -479,10 +494,11 @@
                 <div class="product-info">
                     <h3>${it.name}</h3>
                     <div class="price-box">
-                        <span class="selling-price">₹${it.price} / ${it.unit}</span>
                         ${mrpHtml}
+                        <span class="selling-price">₹${it.price} / ${it.unit}</span>
                     </div>
-                    <div class="qty-box">
+                    ${socialBtn}
+                    <div class="qty-box" style="margin-top: 8px;">
                         <input type="number" id="${pre}_${i}" class="qty" value="0" min="0" step="any" oninput="calcTotal()" data-price="${it.price}" data-name="${it.name}" data-unit="${it.unit}">
                         <span class="unit-text">${it.unit}</span>
                         <div class="size-input-wrapper">
